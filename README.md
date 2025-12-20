@@ -115,3 +115,29 @@ Win10 或者 Win11 系统自带了一份 "Python"，但它其实只是一个安�
 感谢以下开发者对本项目作出的贡献（下面链接改成你自己的项目地址）:
 
 [![Contributors](https://contrib.rocks/image?repo=MaaXYZ/MaaFramework&max=1000)](https://github.com/MaaXYZ/MaaFramework/graphs/contributors)
+
+## [可视化编辑流水线](https://mpe.codax.site/docs/guide/server/deploy.html#%E6%96%B9%E5%BC%8F%E4%BA%8C-%E6%89%8B%E5%8A%A8%E4%B8%8B%E8%BD%BD)
+
+### 快速启动
+
+**在您的 Pipeline 根目录下（推荐在 Asstes 文件夹路径），打开终端并运行：**
+
+```bash
+    mpelb
+```
+
+## [MaaDebugger](https://github.com/MaaXYZ/MaaDebugger/blob/main/README.md)
+
+### 使用
+
+```bash
+    python -m MaaDebugger
+```
+
+## 启动自定义agent
+
+### 使用
+
+```bash
+    python -m agent.main 2e2afd3b-aa6f-46b1-bdf7-c3f3cfc57abf
+```

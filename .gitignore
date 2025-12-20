@@ -449,3 +449,8 @@ tools/ImageCropper/**/*.png
 
 config
 debug
+
+.nicegui/
+__pycache__/
+*.log
+*.tmp
