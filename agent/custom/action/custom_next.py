@@ -13,15 +13,15 @@ class custom_next(CustomAction):
     自定义next节点
     "custom_action_param": {
             "target_list": ["蘑菇","胡萝卜","小麦"],
-            "nextTask": "点击确认购买",
-            "LoopNode": "识别物品并点击"
+            "next_task": "点击确认购买",
+            ""
         }
         target_list: 目标物品集合
-        nextTask: 完成目标物品集合操作后，执行下一任务节点 ，必须
-        LoopNode: 循环节点名称
-        1.遍历target_list
-        2.使用maa提供的ocr进行识别点击
-        3.执行nextNode
+        pre_task: 前置执行的任务集合（字符串数组） ，必须
+        next_task: 完成目标物品集合操作后，执行下一任务节点 ，必须
+        1.执行pre_task
+        2.遍历target_list并且点击
+        4.执行next_task
     """
     def run(
         self,
@@ -36,6 +36,69 @@ class custom_next(CustomAction):
             return CustomAction.RunResult(success=True)
         else:
             logger.info(f"自定义参数: {argv_dict}")
+
+        # 获取自定义参数
+        target_list = argv_dict.get("target_list", [])
+        pre_task = argv_dict.get("pre_task", [])
+        next_task = argv_dict.get("next_task", [])
+        
+        # 参数验证：这三个参数都是必须的
+        if not target_list:
+            logger.error("参数验证失败：target_list 为空或缺失，该参数必须提供。")
+            return CustomAction.RunResult(success=False)
+        
+        if not pre_task:
+            logger.error("参数验证失败：pre_task 为空或缺失，该参数必须提供。")
+            return CustomAction.RunResult(success=False)
+        
+        if not next_task:
+            logger.error("参数验证失败：next_task 为空或缺失，该参数必须提供。")
+            return CustomAction.RunResult(success=False)
+            
+
+        # 点击间隔（秒），用于避免点击过快导致只生效最后一次
+        click_interval = float(argv_dict.get("click_interval", 0.6))
+        # 任务执行间隔（秒），用于避免任务执行过快
+        task_interval = float(argv_dict.get("task_interval", 0.5))
+        # 任务执行最大重试次数
+        max_retries = int(argv_dict.get("max_retries", 3))
+
+        # 如果pre_task不为空则按顺序执行
+        if pre_task:
+            logger.info(f"准备执行前置任务: {pre_task}")
+            # pre_task 可以是字符串或列表，统一转换为列表处理
+            task_list = pre_task if isinstance(pre_task, list) else [pre_task]
+            
+            for task_name in task_list:
+                if not task_name:
+                    continue
+                
+                # 重试逻辑
+                task_success = False
+                for retry_count in range(max_retries):
+                    try:
+                        logger.info(f"开始执行前置任务: {task_name} (尝试 {retry_count + 1}/{max_retries})")
+                        time.sleep(task_interval)
+                        task_result = context.run_task(task_name)
+                        time.sleep(task_interval)
+                        if task_result is None:
+                            logger.warning(f"前置任务 '{task_name}' 执行失败，返回结果为None，准备重试...")
+                            continue
+                        logger.info(f"前置任务 '{task_name}' 执行完成")
+                        task_success = True
+                        break
+                    except Exception as e:
+                        logger.exception(f"执行前置任务 '{task_name}' 出现异常: {e}，准备重试...")
+                        if retry_count < max_retries - 1:
+                            continue
+                
+                if not task_success:
+                    logger.error(f"前置任务 '{task_name}' 执行失败，已达到最大重试次数 {max_retries} 次")
+                    return CustomAction.RunResult(success=False)
+        else:
+            logger.info("pre_task 为空，跳过前置任务执行")
+
+        
         logger.info("识别当前画面")
         # 截图 获取当前画面
         currentScreen = context.tasker.controller.post_screencap().wait().get()
@@ -57,15 +120,6 @@ class custom_next(CustomAction):
         if not all_results:
             logger.warning("识别结果 all_results 为空，后续无匹配操作。")
             return CustomAction.RunResult(success=True)
-
-        # 获取自定义参数
-        target_list = argv_dict.get("target_list", [])
-        if not target_list:
-            logger.warning("target_list 为空，后续无匹配操作。")
-            return CustomAction.RunResult(success=True)
-
-        # 点击间隔（秒），用于避免点击过快导致只生效最后一次
-        click_interval = float(argv_dict.get("click_interval", 0.6))
 
         # 辅助函数：提取文本与得分（严格匹配，直接比较原文）
         def _get_text(r):
@@ -146,6 +200,41 @@ class custom_next(CustomAction):
 
         if not matches_found:
             logger.info("没有匹配到任何目标")
+
+        # 如果next_task不为空则按顺序执行
+        if next_task:
+            logger.info(f"准备执行后置任务: {next_task}")
+            # next_task 可以是字符串或列表，统一转换为列表处理
+            task_list = next_task if isinstance(next_task, list) else [next_task]
+            
+            for task_name in task_list:
+                if not task_name:
+                    continue
+                
+                # 重试逻辑
+                task_success = False
+                for retry_count in range(max_retries):
+                    try:
+                        logger.info(f"开始执行后置任务: {task_name} (尝试 {retry_count + 1}/{max_retries})")
+                        time.sleep(task_interval)
+                        task_result = context.run_task(task_name)
+                        time.sleep(task_interval)
+                        if task_result is None:
+                            logger.warning(f"后置任务 '{task_name}' 执行失败，返回结果为None，准备重试...")
+                            continue
+                        logger.info(f"后置任务 '{task_name}' 执行完成")
+                        task_success = True
+                        break
+                    except Exception as e:
+                        logger.exception(f"执行后置任务 '{task_name}' 出现异常: {e}，准备重试...")
+                        if retry_count < max_retries - 1:
+                            continue
+                
+                if not task_success:
+                    logger.error(f"后置任务 '{task_name}' 执行失败，已达到最大重试次数 {max_retries} 次")
+                    return CustomAction.RunResult(success=False)
+        else:
+            logger.info("next_task 为空，跳过后置任务执行")
 
         logger.info("custom_next 处理完成，准备返回。")
         return CustomAction.RunResult(success=True)

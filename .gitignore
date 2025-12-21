@@ -454,3 +454,4 @@ debug
 __pycache__/
 *.log
 *.tmp
+.venv

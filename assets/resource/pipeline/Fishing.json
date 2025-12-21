@@ -1,0 +1,136 @@
+{
+    "判断是否可以钓鱼": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "禁止钓鱼标志.png"
+        ],
+        "roi": [
+            980,
+            530,
+            67,
+            57
+        ],
+        "action": "LongPressKey",
+        "key": [
+            87
+        ],
+        "duration": 3000
+        // "action": {
+        //     "type": "LongPressKey",
+        //     "param": {
+        //         "key": [
+        //             87
+        //         ],
+        //         "duration": 3000
+        //     }
+        // },
+        // "next": [
+        //     "甩杆"
+        // ]
+    },
+    "甩杆": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "甩杆.png"
+        ],
+        "action": "LongPress",
+        "duration": 500,
+        "next": [
+            "检测是否咬钩"
+        ]
+    },
+    "检测是否咬钩": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            615,
+            185,
+            40,
+            65
+        ],
+        "template": [
+            "咬钩标记-感叹号.png"
+        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1037,
+                    557,
+                    109,
+                    75
+                ]
+            }
+        },
+        "next": [
+            "收杆"
+        ]
+    },
+    "收杆": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    485,
+                    613,
+                    345,
+                    37
+                ],
+                "upper": [
+                    255,
+                    255,
+                    241
+                ],
+                "lower": [
+                    255,
+                    233,
+                    71
+                ]
+            }
+        },
+        // "action": {
+        //     "type": "Custom",
+        //     "param": {
+        //         "custom_action": "Fishing"
+        //     }
+        // }
+        "action": "Custom",
+        "custom_action": "custom_fishing"
+    },
+    "检查黄色块数量": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    485,
+                    613,
+                    345,
+                    37
+                ],
+                "connected": true,
+                "upper": [
+                    255,
+                    255,
+                    241
+                ],
+                "lower": [
+                    255,
+                    233,
+                    71
+                ]
+            }
+        }
+    },
+    "检测是否上鱼": {
+        "recognition": "OCR",
+        "expected": [
+            "点击画面关闭"
+        ],
+        "roi": [
+            582,
+            650,
+            98,
+            30
+        ],
+        "action": "Click"
+    }
+}

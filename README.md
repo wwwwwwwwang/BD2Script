@@ -118,6 +118,17 @@ Win10 或者 Win11 系统自带了一份 "Python"，但它其实只是一个安�
 
 ## [可视化编辑流水线](https://mpe.codax.site/docs/guide/server/deploy.html#%E6%96%B9%E5%BC%8F%E4%BA%8C-%E6%89%8B%E5%8A%A8%E4%B8%8B%E8%BD%BD)
 
+### 创建venv虚拟环境
+
+**在项目根目录下：**
+
+```bash
+# 创建
+    py -3.12 -m venv .venv
+# 激活 
+    .\.venv\Scripts\activate
+```
+
 ### 快速启动
 
 **在您的 Pipeline 根目录下（推荐在 Asstes 文件夹路径），打开终端并运行：**
@@ -128,16 +139,29 @@ Win10 或者 Win11 系统自带了一份 "Python"，但它其实只是一个安�
 
 ## [MaaDebugger](https://github.com/MaaXYZ/MaaDebugger/blob/main/README.md)
 
+### 安装
+
+```bash
+    python -m pip install MaaDebugger
+```
+
+### 更新
+
+```bash
+    python -m pip install MaaDebugger MaaFW --upgrade
+```
+
 ### 使用
 
 ```bash
+    python -m MaaDebugger --port 8080
     python -m MaaDebugger
 ```
 
 ## 启动自定义agent
 
-### 使用
+### 使用，在项目根目录
 
 ```bash
-    python -m agent.main 2e2afd3b-aa6f-46b1-bdf7-c3f3cfc57abf
+    python -m agent.main 0ef574df-94a8-4e4d-8b49-3d61a8a42619
 ```
