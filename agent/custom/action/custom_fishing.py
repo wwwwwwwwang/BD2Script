@@ -91,10 +91,11 @@ class custom_fishing(CustomAction):
                 logger.info(f"循环 {loop_idx} 中收到截屏，调用识别")
                 result = context.run_recognition("检查黄色块数量", image)
 
-                # 如果识别没有命中，说明没有需要等待的后续事件，直接返回成功
+                # 如果识别没有命中，说明没有需要等待的后续事件，跳出内层循环
                 if result is None or not result.hit:
-                    logger.info(f"循环 {loop_idx} 中识别未命中 (result={result})，返回成功")
-                    return CustomAction.RunResult(success=True)
+                    logger.info(f"循环 {loop_idx} 中识别未命中 (result={result})，退出内层循环")
+                    # 跳出内层循环，继续后续点击与上鱼检测逻辑
+                    break
 
                 # 更新当前黄色块数量（确保类型正确）
                 if result.best_result and isinstance(result.best_result, BoxAndCountResult):
