@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>RGB 上下限颜色查看器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+    }
+
+    .panel {
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      width: 260px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .color-box {
+      width: 100%;
+      height: 80px;
+      border-radius: 6px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+    }
+
+    .inputs {
+      display: flex;
+      gap: 6px;
+    }
+
+    input {
+      width: 60px;
+      padding: 4px;
+    }
+
+    .value {
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h2>RGB 上下限颜色查看器</h2>
+
+<div class="container">
+  <!-- Upper -->
+  <div class="panel">
+    <strong>Upper（上限）</strong>
+    <div class="inputs">
+      <input type="number" min="0" max="255" value="255" id="uR">
+      <input type="number" min="0" max="255" value="255" id="uG">
+      <input type="number" min="0" max="255" value="241" id="uB">
+    </div>
+    <div class="color-box" id="upperBox"></div>
+    <div class="value" id="upperText"></div>
+  </div>
+
+  <!-- Lower -->
+  <div class="panel">
+    <strong>Lower（下限）</strong>
+    <div class="inputs">
+      <input type="number" min="0" max="255" value="255" id="lR">
+      <input type="number" min="0" max="255" value="233" id="lG">
+      <input type="number" min="0" max="255" value="71" id="lB">
+    </div>
+    <div class="color-box" id="lowerBox"></div>
+    <div class="value" id="lowerText"></div>
+  </div>
+</div>
+
+<script>
+  function rgbToHex(r, g, b) {
+    return (
+      "#" +
+      [r, g, b]
+        .map(v => Number(v).toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase()
+    );
+  }
+
+  function update() {
+    const uR = uRInput.value;
+    const uG = uGInput.value;
+    const uB = uBInput.value;
+
+    const lR = lRInput.value;
+    const lG = lGInput.value;
+    const lB = lBInput.value;
+
+    upperBox.style.background = `rgb(${uR},${uG},${uB})`;
+    lowerBox.style.background = `rgb(${lR},${lG},${lB})`;
+
+    upperText.textContent =
+      `RGB(${uR}, ${uG}, ${uB})  |  ${rgbToHex(uR, uG, uB)}`;
+    lowerText.textContent =
+      `RGB(${lR}, ${lG}, ${lB})  |  ${rgbToHex(lR, lG, lB)}`;
+  }
+
+  const uRInput = document.getElementById("uR");
+  const uGInput = document.getElementById("uG");
+  const uBInput = document.getElementById("uB");
+
+  const lRInput = document.getElementById("lR");
+  const lGInput = document.getElementById("lG");
+  const lBInput = document.getElementById("lB");
+
+  const upperBox = document.getElementById("upperBox");
+  const lowerBox = document.getElementById("lowerBox");
+
+  const upperText = document.getElementById("upperText");
+  const lowerText = document.getElementById("lowerText");
+
+  document.querySelectorAll("input").forEach(i =>
+    i.addEventListener("input", update)
+  );
+
+  update();
+</script>
+
+</body>
+</html>
