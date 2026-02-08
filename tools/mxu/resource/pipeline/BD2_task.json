@@ -1,0 +1,434 @@
+{
+    "开始": {
+        "next": [
+            // 取消注释以启用对应的采购任务
+            // "主线一_进入商店",
+            // "主线二_进入商店",
+            // "主线三_进入商店"
+        ]
+    },
+    // ========== 通用节点 ==========
+    "一键购买": {
+        "recognition": "OCR",
+        "expected": [
+            "一键购买",
+            "键购买"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    "点击确认购买": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "点击确认购买.png"
+        ],
+        "action": "Click",
+        "post_delay": 300
+    },
+    "确认购买": {
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    "是否正在加载": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "loading.png"
+        ],
+        "roi": [
+            610,
+            250,
+            40,
+            40
+        ]
+    },
+    // ========== 主线一：血骑士 ==========
+    "主线一_进入商店": {
+        "recognition": "OCR",
+        "expected": [
+            "血骑士"
+        ],
+        "action": "Click",
+        "pre_wait_freezes": 50,
+        "post_delay": 800,
+        "next": [
+            "主线一_一键购买"
+        ]
+    },
+    "主线一_一键购买": {
+        "recognition": "OCR",
+        "expected": [
+            "一键购买",
+            "键购买"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "主线一_选择商品"
+        ]
+    },
+    "主线一_选择商品": {
+        "action": "Custom",
+        "custom_action": "click_items",
+        "custom_action_param": {
+            "target_list": [
+                "蘑菇",
+                "胡萝卜",
+                "小麦",
+                "米",
+                "甜辣酱"
+            ],
+            "click_interval": 0.5
+        },
+        "next": [
+            "主线一_点击确认"
+        ]
+    },
+    "主线一_点击确认": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "点击确认购买.png"
+        ],
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "主线一_确认购买"
+        ]
+    },
+    "主线一_确认购买": {
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    // ========== 主线二：苍蓝魔女 ==========
+    "主线二_进入商店": {
+        "recognition": "OCR",
+        "expected": [
+            "苍蓝魔女"
+        ],
+        "action": "Click",
+        "pre_wait_freezes": 50,
+        "post_delay": 800,
+        "next": [
+            "主线二_一键购买"
+        ]
+    },
+    "主线二_一键购买": {
+        "recognition": "OCR",
+        "expected": [
+            "一键购买",
+            "键购买"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "主线二_选择商品"
+        ]
+    },
+    "主线二_选择商品": {
+        "action": "Custom",
+        "custom_action": "click_items",
+        "custom_action_param": {
+            "target_list": [
+                "大麦",
+                "黄油",
+                "啤酒花",
+                "牛奶",
+                "白糖",
+                "小麦",
+                "鸡蛋"
+            ],
+            "click_interval": 0.5
+        },
+        "next": [
+            "主线二_点击确认"
+        ]
+    },
+    "主线二_点击确认": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "点击确认购买.png"
+        ],
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "主线二_确认购买"
+        ]
+    },
+    "主线二_确认购买": {
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    // ========== 主线三：迷雾神射手 ==========
+    "主线三_进入商店": {
+        "recognition": "OCR",
+        "expected": [
+            "迷雾神射手"
+        ],
+        "action": "Click",
+        "pre_wait_freezes": 50,
+        "post_delay": 800,
+        "next": [
+            "主线三_一键购买"
+        ]
+    },
+    "主线三_一键购买": {
+        "recognition": "OCR",
+        "expected": [
+            "一键购买",
+            "键购买"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "主线三_选择商品"
+        ]
+    },
+    "主线三_选择商品": {
+        "action": "Custom",
+        "custom_action": "click_items",
+        "custom_action_param": {
+            "target_list": [
+                "苹果",
+                "葡萄",
+                "蜂蜜",
+                "白糖",
+                "黄油"
+            ],
+            "click_interval": 0.5
+        },
+        "next": [
+            "主线三_点击确认"
+        ]
+    },
+    "主线三_点击确认": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "点击确认购买.png"
+        ],
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "主线三_确认购买"
+        ]
+    },
+    "主线三_确认购买": {
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    // ========== 其他 NPC（待配置） ==========
+    "主线四": {
+        "recognition": "OCR",
+        "expected": [
+            "眼镜与猫"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "沙漠之花": {
+        "recognition": "OCR",
+        "expected": [
+            "沙漠之花"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "异教塔": {
+        "recognition": "OCR",
+        "expected": [
+            "异教塔"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "愤怒天使": {
+        "recognition": "OCR",
+        "expected": [
+            "愤怒天使"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "血之狂想曲": {
+        "recognition": "OCR",
+        "expected": [
+            "血之狂想曲"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "霍尔蒙克斯": {
+        "recognition": "OCR",
+        "expected": [
+            "霍尔蒙克斯"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "虚假游戏": {
+        "recognition": "OCR",
+        "expected": [
+            "虚假游戏"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "黑羽毛": {
+        "recognition": "OCR",
+        "expected": [
+            "黑羽毛"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "雪之歌": {
+        "recognition": "OCR",
+        "expected": [
+            "雪之歌"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "神圣审判": {
+        "recognition": "OCR",
+        "expected": [
+            "神圣审判"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "复仇的誓言": {
+        "recognition": "OCR",
+        "expected": [
+            "复仇的誓言"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "三国同盟": {
+        "recognition": "OCR",
+        "expected": [
+            "三国同盟"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "试炼之路": {
+        "recognition": "OCR",
+        "expected": [
+            "试炼之路"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "救赎": {
+        "recognition": "OCR",
+        "expected": [
+            "救赎"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "被遗忘的战争": {
+        "recognition": "OCR",
+        "expected": [
+            "被遗忘的战争"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "杰登之门": {
+        "recognition": "OCR",
+        "expected": [
+            "杰登之门"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "火晶片": {
+        "recognition": "OCR",
+        "expected": [
+            "火晶片"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "美丽无望": {
+        "recognition": "OCR",
+        "expected": [
+            "美丽无望"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "大逃脱": {
+        "recognition": "OCR",
+        "expected": [
+            "大逃脱"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "鲁的迷宫": {
+        "recognition": "OCR",
+        "expected": [
+            "鲁的迷宫"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "御剑传": {
+        "recognition": "OCR",
+        "expected": [
+            "御剑传"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "合约之战": {
+        "recognition": "OCR",
+        "expected": [
+            "合约之战"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "夏日骑士": {
+        "recognition": "OCR",
+        "expected": [
+            "夏日骑士"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "噩梦之冬": {
+        "recognition": "OCR",
+        "expected": [
+            "噩梦之冬"
+        ],
+        "action": "Click",
+        "next": []
+    },
+    "海滨天使": {
+        "recognition": "OCR",
+        "expected": [
+            "海滨天使"
+        ],
+        "action": "Click",
+        "next": []
+    }
+}

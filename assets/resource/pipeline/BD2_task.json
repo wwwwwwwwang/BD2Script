@@ -1,18 +1,21 @@
 {
     "开始": {
         "next": [
-            // "[JumpBack]主线一",
-            // "[JumpBack]主线二",
-            // "是否正在加载"
-            // "[JumpBack]主线三"
+            // 取消注释以启用对应的采购任务
+            // "主线一_进入商店",
+            // "主线二_进入商店",
+            // "主线三_进入商店"
         ]
     },
+    // ========== 通用节点 ==========
     "一键购买": {
         "recognition": "OCR",
-        "action": "Click",
         "expected": [
+            "一键购买",
             "键购买"
-        ]
+        ],
+        "action": "Click",
+        "post_delay": 500
     },
     "点击确认购买": {
         "recognition": "TemplateMatch",
@@ -20,13 +23,15 @@
             "点击确认购买.png"
         ],
         "action": "Click",
+        "post_delay": 300
     },
     "确认购买": {
         "recognition": "OCR",
         "expected": [
             "确认"
         ],
-        "action": "Click"
+        "action": "Click",
+        "post_delay": 500
     },
     "是否正在加载": {
         "recognition": "TemplateMatch",
@@ -38,64 +43,98 @@
             250,
             40,
             40
-        ],
-        // "inverse": true
+        ]
     },
-    "主线一": {
+    // ========== 主线一：血骑士 ==========
+    "主线一_进入商店": {
         "recognition": "OCR",
         "expected": [
             "血骑士"
         ],
         "action": "Click",
-        "max_hit": 1,
         "pre_wait_freezes": 50,
+        "post_delay": 800,
         "next": [
-            "一键购买商品"
+            "主线一_一键购买"
         ]
     },
-    "一键购买商品": {
+    "主线一_一键购买": {
+        "recognition": "OCR",
+        "expected": [
+            "一键购买",
+            "键购买"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "主线一_选择商品"
+        ]
+    },
+    "主线一_选择商品": {
         "action": "Custom",
-        "custom_action": "custom_next",
+        "custom_action": "click_items",
         "custom_action_param": {
-            "pre_task": [
-                "一键购买"
-            ],
-            "next_task": [
-                "点击确认购买",
-                "确认购买"
-            ],
             "target_list": [
                 "蘑菇",
                 "胡萝卜",
                 "小麦",
                 "米",
                 "甜辣酱"
-            ]
-        }
+            ],
+            "click_interval": 0.5
+        },
+        "next": [
+            "主线一_点击确认"
+        ]
     },
-    "主线二": {
+    "主线一_点击确认": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "点击确认购买.png"
+        ],
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "主线一_确认购买"
+        ]
+    },
+    "主线一_确认购买": {
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    // ========== 主线二：苍蓝魔女 ==========
+    "主线二_进入商店": {
         "recognition": "OCR",
         "expected": [
             "苍蓝魔女"
         ],
         "action": "Click",
-        "max_hit": 1,
         "pre_wait_freezes": 50,
+        "post_delay": 800,
         "next": [
-            "主线二一键购买商品"
+            "主线二_一键购买"
         ]
     },
-    "主线二一键购买商品": {
+    "主线二_一键购买": {
+        "recognition": "OCR",
+        "expected": [
+            "一键购买",
+            "键购买"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "主线二_选择商品"
+        ]
+    },
+    "主线二_选择商品": {
         "action": "Custom",
-        "custom_action": "custom_next",
+        "custom_action": "click_items",
         "custom_action_param": {
-            "pre_task": [
-                "一键购买"
-            ],
-            "next_task": [
-                "点击确认购买",
-                "确认购买"
-            ],
             "target_list": [
                 "大麦",
                 "黄油",
@@ -104,41 +143,94 @@
                 "白糖",
                 "小麦",
                 "鸡蛋"
-            ]
-        }
+            ],
+            "click_interval": 0.5
+        },
+        "next": [
+            "主线二_点击确认"
+        ]
     },
-    "主线三": {
+    "主线二_点击确认": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "点击确认购买.png"
+        ],
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "主线二_确认购买"
+        ]
+    },
+    "主线二_确认购买": {
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    // ========== 主线三：迷雾神射手 ==========
+    "主线三_进入商店": {
         "recognition": "OCR",
         "expected": [
             "迷雾神射手"
         ],
         "action": "Click",
-        "max_hit": 1,
         "pre_wait_freezes": 50,
+        "post_delay": 800,
         "next": [
-            "主线三一键购买商品"
+            "主线三_一键购买"
         ]
     },
-    "主线三一键购买商品": {
+    "主线三_一键购买": {
+        "recognition": "OCR",
+        "expected": [
+            "一键购买",
+            "键购买"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "主线三_选择商品"
+        ]
+    },
+    "主线三_选择商品": {
         "action": "Custom",
-        "custom_action": "custom_next",
+        "custom_action": "click_items",
         "custom_action_param": {
-            "pre_task": [
-                "一键购买"
-            ],
-            "next_task": [
-                "点击确认购买",
-                "vs"
-            ],
             "target_list": [
                 "苹果",
                 "葡萄",
                 "蜂蜜",
                 "白糖",
                 "黄油"
-            ]
-        }
+            ],
+            "click_interval": 0.5
+        },
+        "next": [
+            "主线三_点击确认"
+        ]
     },
+    "主线三_点击确认": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "点击确认购买.png"
+        ],
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "主线三_确认购买"
+        ]
+    },
+    "主线三_确认购买": {
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 500
+    },
+    // ========== 其他 NPC（待配置） ==========
     "主线四": {
         "recognition": "OCR",
         "expected": [

@@ -1,0 +1,13 @@
+{
+    "测试1": {
+        "action": "Custom",
+        "custom_action": "custom_next",
+        "custom_action_param": {
+            "target_list": [
+                "苹果",
+                "葡萄",
+                "虾"
+            ]
+        }
+    }
+}

@@ -10,20 +10,23 @@
             67,
             57
         ],
-        "action": "LongPressKey",
-        "key": [
-            87
-        ],
-        "duration": 3000
-        // "action": {
-        //     "type": "LongPressKey",
-        //     "param": {
-        //         "key": [
-        //             87
-        //         ],
-        //         "duration": 3000
+        // "action":  {
+        //     "type": "Swipe",
+        //     "param":{
+        //         "begin": [189,600,1,1],
+        //         "end": [189,580,1,1],
+        //         "duration": 1000
         //     }
         // },
+        "action": {
+            "type": "LongPressKey",
+            "param": {
+                "key": [
+                    87
+                ],
+                "duration": 3000
+            }
+        },
         // "next": [
         //     "甩杆"
         // ]
@@ -75,15 +78,16 @@
                     345,
                     37
                 ],
+                "method": 40,
                 "upper": [
-                    255,
-                    255,
-                    241
+                    31,
+                    182,
+                    219
                 ],
                 "lower": [
-                    255,
-                    233,
-                    71
+                    12,
+                    79,
+                    69
                 ]
             }
         },
@@ -94,29 +98,64 @@
         //     }
         // }
         "action": "Custom",
-        "custom_action": "custom_fishing"
+        "custom_action": "custom_fishing",
+        "custom_action_param":{
+            // 最高检测次数
+            "max_loops": 0
+        }
     },
     "检查黄色块数量": {
         "recognition": {
             "type": "ColorMatch",
             "param": {
                 "roi": [
-                    485,
-                    613,
+                    490,
+                    550,
                     345,
                     37
                 ],
+                // "roi": [
+                //     490,
+                //     613,
+                //     345,
+                //     37
+                // ],
                 "connected": true,
+                "method": 40,
                 "upper": [
-                    255,
-                    255,
-                    241
+                    83,
+                    187,
+                    255
                 ],
+                // "count": 300,
                 "lower": [
-                    255,
-                    233,
-                    71
+                    23,
+                    12,
+                    216
                 ]
+            }
+        }
+    },
+    "检查亮块数量": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    506,
+                    570,
+                    33,
+                    17
+                ],
+                // "roi": [
+                //     490,
+                //     613,
+                //     345,
+                //     37
+                // ],
+                "connected": true,
+                "method":6,
+                "upper": [255],
+                "lower": [200]
             }
         }
     },
@@ -125,6 +164,7 @@
         "expected": [
             "点击画面关闭"
         ],
+        "pre_delay": 1000,
         "roi": [
             582,
             650,
