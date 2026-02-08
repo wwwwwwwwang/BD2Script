@@ -8,6 +8,7 @@ import agent.custom.action
 import agent.custom.action.custom_next
 import agent.custom.action.custom_fishing
 import agent.custom.action.click_items  # 新增：单一职责的商品点击 Action
+import agent.custom.action.purchase_manager  # 新增：集中式采购管理器
 
 # import my_reco
 
