@@ -27,11 +27,11 @@
             "type": "Win32",
             "win32": {
                 "class_regex": ".*",
-                "window_regex": "Visual Studio"
+                "window_regex": "BrownDust II"
             },
             // 截图及控制方式，请根据项目实际情况修改
             // 文档: https://github.com/MaaXYZ/MaaFramework/blob/main/docs/zh_cn/2.4-%E6%8E%A7%E5%88%B6%E6%96%B9%E5%BC%8F%E8%AF%B4%E6%98%8E.md
-            "screencap": "PrintWindow", // 截图方式
+            "screencap": "FramePool", // 截图方式
             "mouse": "PostMessageWithCursorPos", // 鼠标控制方式
             "keyboard": "PostMessageWithCursorPos" // 键盘控制方式
         }
@@ -52,36 +52,36 @@
         }
     ],
     // 可选的 agent 示例
-    // "agent": {
-    //     "child_exec": "python",
-    //     "child_args": [
-    //         "{PROJECT_DIR}/agent/main.py"
-    //     ]
-    // },
+    "agent": {
+        "child_exec": "python",
+        "child_args": [
+            "{PROJECT_DIR}/agent/main.py"
+        ]
+    },
     "task": [
         {
-            "name": "普通任务",
-            "entry": "MyTask1"
+            "name": "钓鱼",
+            "entry": "甩杆"
         },
-        {
-            "name": "选项任务",
-            "entry": "MyTask2",
-            "option": [
-                "任务选项1"
-            ]
-        },
-        {
-            "name": "参数任务",
-            "entry": "MyTask3",
-            "option": [
-                "任务选项1"
-            ],
-            "pipeline_override": {}
-        },
-        {
-            "name": "带Custom的任务",
-            "entry": "MyTask4"
-        }
+        // {
+        //     "name": "选项任务",
+        //     "entry": "MyTask2",
+        //     "option": [
+        //         "任务选项1"
+        //     ]
+        // },
+        // {
+        //     "name": "参数任务",
+        //     "entry": "MyTask3",
+        //     "option": [
+        //         "任务选项1"
+        //     ],
+        //     "pipeline_override": {}
+        // },
+        // {
+        //     "name": "带Custom的任务",
+        //     "entry": "MyTask4"
+        // }
     ],
     "option": {
         "任务选项1": {

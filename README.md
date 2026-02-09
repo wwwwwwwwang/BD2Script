@@ -127,6 +127,7 @@ Win10 或者 Win11 系统自带了一份 "Python"，但它其实只是一个安�
     py -3.12 -m venv .venv
 # 激活 
     .\.venv\Scripts\activate
+    ./.venv/Scripts/activate
 ```
 
 ### 快速启动

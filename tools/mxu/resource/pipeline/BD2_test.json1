@@ -1,0 +1,178 @@
+// {
+//     "开始":{
+//         "next":["主线一"]
+//     },
+//     "主线一":{
+//         "recognition": "OCR",
+//         "expected": ["血骑士"]
+//         ,"action": "Click"
+//         ,"next": ["主线一一键购买"]
+//     },
+//     "主线一一键购买":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["键购买"]
+//         ,"next": ["主线一蘑菇"]
+//     },
+//     "主线一蘑菇":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["蘑菇"]
+//         ,"next": ["主线一胡萝卜"]
+//     },
+//     "主线一胡萝卜":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["胡萝卜"]
+//         ,"next": ["主线一小麦"]
+//     },
+//     "主线一小麦":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["小麦"]
+//         ,"next": ["主线一米"]
+//     },
+//     "主线一米":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["米"]
+//         ,"next": ["主线一甜辣酱"]
+//     },
+//     "主线一甜辣酱":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["甜辣酱"]
+//         ,"next": ["主线一点击确认购买"]
+//     },
+//     "主线一点击确认购买":{
+//         "recognition": "TemplateMatch"
+//         ,"template": ["点击确认购买.png"]
+//         ,"action": "Click"
+//         ,"next": ["主线一确认购买"]
+//     },
+//     "主线一确认购买":{
+//         "recognition": "OCR"
+//         ,"expected": ["确认"]
+//         ,"action": "Click"
+//         ,"next": ["主线二"]
+//     },
+//     "主线二":{
+//         "recognition": "OCR",
+//         "expected": ["苍蓝魔女"]
+//         ,"action": "Click"
+//         ,"next": ["主线二一键购买"]
+//     },
+//     "主线二一键购买":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["键购买"]
+//         ,"next": ["主线二大麦"]
+//     },
+//     "主线二大麦":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["大麦"]
+//         ,"next": ["主线二黄油"]
+//     },
+//     "主线二黄油":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["黄油"]
+//         ,"next": ["主线二啤酒花"]
+//     },
+//     "主线二啤酒花":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["啤酒花"]
+//         ,"next": ["主线二牛奶"]
+//     },
+//     "主线二牛奶":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["牛奶"]
+//         ,"next": ["主线二白糖"]
+//     },
+//     "主线二白糖":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["白糖"]
+//         ,"next": ["主线二小麦"]
+//     },
+//     "主线二小麦":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["小麦"]
+//         ,"next": ["主线二鸡蛋"]
+//     },
+//     "主线二鸡蛋":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["鸡蛋"]
+//         ,"next": ["主线二点击确认购买"]
+//     },
+//     "主线二点击确认购买":{
+//         "recognition": "TemplateMatch"
+//         ,"template": ["点击确认购买.png"]
+//         ,"action": "Click"
+//         ,"next": ["主线二确认购买"]
+//     },
+//     "主线二确认购买":{
+//         "recognition": "OCR"
+//         ,"expected": ["确认"]
+//         ,"action": "Click"
+//         ,"next": ["主线三"]
+//     },
+//     "主线三":{
+//         "recognition": "OCR",
+//         "expected": ["迷雾神射手"]
+//         ,"action": "Click"
+//         ,"next": ["主线三一键购买"]
+//     },
+//     "主线三一键购买":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["键购买"]
+//         ,"next": ["主线三蘑菇"]
+//     },
+//     "主线三蘑菇":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["蘑菇"]
+//         ,"next": ["主线三胡萝卜"]
+//     },
+//     "主线三胡萝卜":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["胡萝卜"]
+//         ,"next": ["主线三小麦"]
+//     },
+//     "主线三小麦":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["小麦"]
+//         ,"next": ["主线三米"]
+//     },
+//     "主线三米":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["米"]
+//         ,"next": ["主线三甜辣酱"]
+//     },
+//     "主线三甜辣酱":{
+//         "recognition": "OCR"
+//         ,"action": "Click"
+//         ,"expected": ["甜辣酱"]
+//         ,"next": ["主线三点击确认购买"]
+//     },
+//     "主线三点击确认购买":{
+//         "recognition": "TemplateMatch"
+//         ,"template": ["点击确认购买.png"]
+//         ,"action": "Click"
+//         ,"next": ["主线三确认购买"]
+//     },
+//     "主线三确认购买":{
+//         "recognition": "OCR"
+//         ,"expected": ["确认"]
+//         ,"action": "Click"
+//     }
+// }
