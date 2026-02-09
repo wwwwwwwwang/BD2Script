@@ -12,7 +12,7 @@ class custom_fishing(CustomAction):
         运行自定义捕鱼动作。
 
         逻辑说明：
-        1. 截取当前屏幕图像并调用识别器“检查黄色块数量”获取黄色块的数量。
+        1. 截取当前屏幕图像并调用识别器“检查黄色块数量”获取黄色块的数量
         2. 记录弱点的黄色块数量（如果识别成功）。
         3. 在最多2秒的时间窗口内重复截图并识别：
            - 如果当前黄色块数量比弱点数量减少超过50，认为发生了显著变化，跳出等待。
@@ -37,15 +37,13 @@ class custom_fishing(CustomAction):
         max_loops = 10
         # 当前循环次数
         curr_loop_idx = 0
-        # 是否上鱼标记
-        is_fished = False
         # 进入一个无限循环，弱点可能需要多次命中才能上鱼
         while True:
             curr_loop_idx += 1
             logger.info(f"第 {curr_loop_idx} 次循环开始")
-            if curr_loop_idx > max_loops:
-                logger.info("循环次数超过最大限制，返回失败")
-                return CustomAction.RunResult(success=False)
+            # if curr_loop_idx > max_loops:
+            #     logger.info("循环次数超过最大限制，返回失败")
+            #     return CustomAction.RunResult(success=False)
             # 截图并识别弱点黄色块数量（同步等待截图完成）
             logger.info("发送弱点截屏请求")
             image = context.tasker.controller.post_screencap().wait().get()
@@ -98,13 +96,13 @@ class custom_fishing(CustomAction):
                 logger.info(f"循环 {loop_idx} 中收到截屏，调用识别")
                 result = context.run_recognition("检查黄色块数量", image)
 
-                # 如果识别没有命中(截图中没有出现弱点的黄色区域)，则调用 "检测是否上鱼" 判断是否已经上鱼
+                # 如果识别没有命中(截图中没有出现弱点的黄色区域)，则调用 "检测是否上鱼" 任务判断是否已经上鱼
                 if result is None or not result.hit:
-                    logger.info(f"循环 {loop_idx} 中识别未命中，调用 “检测是否上鱼” 判断是否已经上鱼")
-                    result = context.run_recognition("检测是否上鱼", image)
-                    # 打印识别结果
-                    logger.info(f"识别结果: hit={getattr(result, 'hit', None)}, best_result={type(getattr(result, 'best_result', None)).__name__}")
-                    if result and result.hit:
+                    logger.info(f"循环 {loop_idx} 中识别未命中，调用 “检测是否上鱼” 任务判断是否已经上鱼")
+                    task_result = context.run_task("检测是否上鱼")
+                    # 打印任务执行结果
+                    logger.info(f"任务执行结果: {task_result}")
+                    if task_result:
                         # 结束循环，返回成功
                         return CustomAction.RunResult(success=True)    
                     else:

@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "project_path": "F:\\cursor\\BD2Script\\BD2Script",
+  "entries": [],
+  "last_dedup_at": "2026-02-09T02:09:02.537902800Z",
+  "config": {
+    "similarity_threshold": 0.7,
+    "dedup_on_startup": true,
+    "enable_dedup": true
+  }
+}

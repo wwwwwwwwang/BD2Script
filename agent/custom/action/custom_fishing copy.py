@@ -1,7 +1,7 @@
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
 from maa.context import Context
-from maa.define import ColorMatchResult, BoxAndCountResult
+from maa.define import BoxAndCountResult
 from agent.utils.logger import custom_logger as logger
 import time
 
@@ -12,13 +12,17 @@ class custom_fishing(CustomAction):
         运行自定义捕鱼动作。
 
         逻辑说明：
-        1. 截取当前屏幕图像并调用识别器“检查黄色块数量”获取黄色块的数量。
-        2. 记录弱点的黄色块数量（如果识别成功）。
-        3. 在最多2秒的时间窗口内重复截图并识别：
-           - 如果当前黄色块数量比弱点数量减少超过50，认为发生了显著变化，跳出等待。
-           - 如果识别未命中（result 为 None 或 result.hit 为 False），认为无需继续等待，直接返回成功。
-        4. 最终执行一次点击操作（坐标 (1171, 618)），并返回成功结果。
-
+        外层循环（处理弱点）：
+            截取当前屏幕图像，
+                并调用识别器“检查黄色块数量”获取弱点区域黄色块的数量。
+                如果获取到的黄色块数量为0，认为没有进入弱点命中节点
+                    调用 “检测是否上鱼” 识别器
+                        如果识别到上鱼，认为上鱼成功，执行点击，return CustomAction.RunResult(success=True);
+                        如果未识别到上鱼，认为没有上鱼，return CustomAction.RunResult(success=False);
+                内层循环（处理指针移动，判断是否进入黄色弱点区域）：
+                    循环截图判断弱点区域黄色块数量是否减少
+                        如果减少，认为指针进入黄色弱点区域，触发点击，结束内层循环开始下一轮外层循环获取新的弱点区域进行判断。
+                        如果未减少，认为指针未进入黄色弱点区域，继续循环判断。
         参数：
         - context: 当前任务上下文，包含 tasker、controller、识别接口等
         - argv: 运行参数（本动作未使用）
@@ -32,88 +36,33 @@ class custom_fishing(CustomAction):
     ) -> CustomAction.RunResult:
         logger.info("捕鱼动作开始")
         logger.info(f"运行参数: {argv}")
-
-        # 是否上鱼标记
-        is_fished = False
-        # 进入一个无限循环，弱点可能需要多次命中才能上鱼
+        # 外层循环（处理弱点）
         while True:
-
-            # 第一次截图并识别黄色块数量（同步等待截图完成）
-            logger.info("发送弱点截屏请求")
-            image = context.tasker.controller.post_screencap().wait().get()
-            logger.info("收到弱点截屏，调用识别器 '检查黄色块数量'")
-            result = context.run_recognition("检查黄色块数量", image)
-
-            # 弱点和当前黄色块计数
+            # 初始弱点区域黄色块数量
             initial_yellow_count = 0
-            yellow_count = 0
+            # 当前画面弱点区域黄色块数量
+            curr_yellow_count = 0
 
-            # 如果识别成功且 best_result 是 BoxAndCountResult，则读取计数值
-            if not result:
-                logger.info("弱点图像识别返回 None")
-            else:
-                logger.info(f"识别结果: hit={getattr(result, 'hit', None)}, best_result={type(getattr(result, 'best_result', None)).__name__}")
+            # 截取当前屏幕图像找到弱点黄色区域
+            initial_image = context.tasker.controller.post_screencap().wait().get()
+            # 调用识别器“检查黄色块数量”获取弱点区域黄色块的数量
+            check_yellow_block_result = context.run_recognition("检查黄色块数量", initial_image)
 
+            # 判断对象是否为空
             if (
-                result
-                and result.hit
-                and result.best_result
-                and isinstance(result.best_result, BoxAndCountResult)
+                check_yellow_block_result
+                and check_yellow_block_result.hit
+                and check_yellow_block_result.best_result
+                and isinstance(check_yellow_block_result.best_result, BoxAndCountResult)
             ):
-                initial_yellow_count = result.best_result.count
-                yellow_count = result.best_result.count
+                initial_yellow_count = check_yellow_block_result.best_result.count
+                curr_yellow_count = check_yellow_block_result.best_result.count
                 logger.info(f"弱点黄色块数量: {initial_yellow_count}")
-
-            # 在一个最多持续 2 秒的短循环里，反复截图并检查数量变化
-            start_time = time.time()
-            loop_idx = 0
-            while time.time() - start_time < 2:
-                loop_idx += 1
-                elapsed = time.time() - start_time
-                logger.info(f"第 {loop_idx} 次循环开始, 已用时={elapsed:.3f}s, 当前={yellow_count}, 弱点={initial_yellow_count}")
-
-                # 若当前数量比弱点数量减少超过阈值（50），认为状态发生明显变化，提前退出等待
-                if yellow_count < initial_yellow_count - 50:
-                    logger.info(f"黄色块数量显著减少: {initial_yellow_count} -> {yellow_count}，退出循环")
-                    break
-
-                # 否则继续抓取最新画面并重新识别
-                logger.info(f"循环 {loop_idx} 中发送截屏请求")
+            
+            while True:
+                # 截取当前屏幕图像找到弱点黄色区域
                 image = context.tasker.controller.post_screencap().wait().get()
-                logger.info(f"循环 {loop_idx} 中收到截屏，调用识别")
-                result = context.run_recognition("检查黄色块数量", image)
+                # 调用识别器“检查黄色块数量”获取弱点区域黄色块的数量
+                check_yellow_block_result = context.run_recognition("检查黄色块数量", image)
 
-                # 如果识别没有命中，说明没有需要等待的后续事件，直接返回成功
-                if result is None or not result.hit:
-                    logger.info(f"循环 {loop_idx} 中识别未命中 (result={result})，返回成功")
-                    return CustomAction.RunResult(success=True)
-
-                # 更新当前黄色块数量（确保类型正确）
-                if result.best_result and isinstance(result.best_result, BoxAndCountResult):
-                    old = yellow_count
-                    yellow_count = result.best_result.count
-                    logger.info(f"黄色数量更新: {old} -> {yellow_count}")
-
-            # 循环结束后执行一次点击动作（坐标由原逻辑指定）
-            logger.info("发送点击 (1171, 618)")
-            context.tasker.controller.post_click(1171, 618).wait()
-            logger.info("点击已发送，捕鱼动作结束")
-            # 调用检测是否上鱼
-            logger.info("调用识别器 '检测是否上鱼'")
-            image = context.tasker.controller.post_screencap().wait().get()
-            result = context.run_recognition("检测是否上鱼", image)
-            # 打印识别结果
-            logger.info(f"识别结果: result={result}, hit={getattr(result, 'hit', None)}, best_result={type(getattr(result, 'best_result', None)).__name__}")
-            if result and result.hit:
-                # 结束循环，返回成功
-                logger.info("检测到上鱼，返回成功")
-                is_fished = True
-            else:
-                logger.info("未检测到上鱼，继续循环")
-            break
-        if is_fished:
-            # 打印日志
-            logger.info("最终检测到上鱼，返回成功")
-            # 返回成功结果
-            return CustomAction.RunResult(success=True)    
         
