@@ -165,4 +165,5 @@ Win10 或者 Win11 系统自带了一份 "Python"，但它其实只是一个安�
 
 ```bash
     python -m agent.main 0ef574df-94a8-4e4d-8b49-3d61a8a42619
+    python -m agent.main 2e2afd3b-aa6f-46b1-bdf7-c3f3cfc57abf
 ```
